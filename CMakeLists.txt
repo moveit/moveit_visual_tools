@@ -25,23 +25,6 @@ find_package(tf2_ros REQUIRED)
 find_package(trajectory_msgs REQUIRED)
 find_package(visualization_msgs REQUIRED)
 
-set(THIS_PACKAGE_INCLUDE_DEPENDS
-  Boost
-  geometry_msgs
-  graph_msgs
-  moveit_core
-  moveit_msgs
-  moveit_ros_planning
-  rclcpp
-  rviz_visual_tools
-  interactive_markers
-  std_msgs
-  tf2_eigen
-  tf2_ros
-  trajectory_msgs
-  visualization_msgs
-)
-
 # Visualization Tools Library
 add_library(${PROJECT_NAME} SHARED
   src/${PROJECT_NAME}.cpp
@@ -50,9 +33,12 @@ add_library(${PROJECT_NAME} SHARED
 )
 
 target_include_directories(${PROJECT_NAME}
-  PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-  PUBLIC $<INSTALL_INTERFACE:include>
+  PUBLIC 
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  PUBLIC 
+  $<INSTALL_INTERFACE:include>
 )
+
 target_link_libraries(${PROJECT_NAME}
   PUBLIC
     ${geometry_msgs_TARGETS}
@@ -85,28 +71,13 @@ add_executable(${PROJECT_NAME}_demo
 )
 target_link_libraries(${PROJECT_NAME}_demo
   ${PROJECT_NAME}
-  ament_index_cpp::ament_index_cpp
-  ${geometry_msgs_TARGETS}
-  ${graph_msgs_TARGETS}
-  moveit_core::moveit_robot_state
-  moveit_core::moveit_utils
-  ${moveit_msgs_TARGETS}
   moveit_ros_planning::moveit_planning_scene_monitor
-  rclcpp::rclcpp
   rviz_visual_tools::rviz_visual_tools
-  interactive_markers::interactive_markers
-  ${std_msgs_TARGETS}
-  tf2_eigen::tf2_eigen
-  tf2_ros::tf2_ros
-  ${trajectory_msgs_TARGETS}
-  ${visualization_msgs_TARGETS}
-  ${Boost_LIBRARIES}
 )
 
 
 # Exports
 ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
-ament_export_dependencies(${THIS_PACKAGE_INCLUDE_DEPENDS})
 
 #############
 ## Install ##
