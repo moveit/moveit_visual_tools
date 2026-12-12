@@ -13,9 +13,7 @@ on:
 jobs:
   pre-commit:
     name: Format
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
     - uses: actions/checkout@v4
-    - name: Install clang-format-14
-      run: sudo apt-get install clang-format-14
     - uses: rhaschke/pre-commit-action@main
