@@ -61,7 +61,7 @@
 #endif
 
 // Transforms
-#include <tf2_ros/transform_listener.h>
+#include <tf2_ros/transform_listener.hpp>
 
 // Shape tools
 #include <geometric_shapes/solid_primitive_dims.h>

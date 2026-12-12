@@ -82,10 +82,13 @@ public:
     visual_tools_->loadRobotStatePub("display_robot_state");
     visual_tools_->setManualSceneUpdating();
 
+    rclcpp::executors::SingleThreadedExecutor executor;
+    executor.add_node(node);
+
     robot_state_ = visual_tools_->getSharedRobotState();
     jmg_ = robot_state_->getJointModelGroup(PLANNING_GROUP_NAME);
     // Allow time to publish messages
-    rclcpp::spin_some(node);
+    executor.spin_some();
     rclcpp::sleep_for(1000ms);
 
     // Clear collision objects and markers
